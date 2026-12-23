@@ -1,0 +1,35 @@
+<Window x:Class="NovaDock.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="NovaDock" Width="760" Height="104" WindowStyle="None" AllowsTransparency="True"
+ Background="Transparent" ShowInTaskbar="False" Topmost="True" ResizeMode="NoResize">
+ <Window.Resources>
+  <Style x:Key="DockButton" TargetType="Button">
+   <Setter Property="Width" Value="58"/><Setter Property="Height" Value="62"/>
+   <Setter Property="Margin" Value="5,0"/><Setter Property="Background" Value="#18FFFFFF"/>
+   <Setter Property="Foreground" Value="White"/><Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="FontSize" Value="25"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="15">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border><ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bd" Property="Background" Value="#45FFFFFF"/><Setter TargetName="bd" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1.14" ScaleY="1.14"/></Setter.Value></Setter></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="bd" Property="Opacity" Value=".65"/></Trigger>
+    </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Border x:Name="DockPanel" Background="#B91B1D29" BorderBrush="#55FFFFFF" BorderThickness="1"
+  CornerRadius="23" Padding="10,9" SnapsToDevicePixels="True">
+  <Border.Effect><DropShadowEffect BlurRadius="22" ShadowDepth="5" Opacity=".38"/></Border.Effect>
+  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+   <Button Style="{StaticResource DockButton}" ToolTip="Explorador de archivos" Click="Explorer_Click" Content="📁"/>
+   <Button Style="{StaticResource DockButton}" ToolTip="Navegador Edge" Click="Edge_Click" Content="🌐"/>
+   <Button Style="{StaticResource DockButton}" ToolTip="Visual Studio Code" Click="Code_Click" Content="〈〉"/>
+   <Button Style="{StaticResource DockButton}" ToolTip="Terminal" Click="Terminal_Click" Content="⌘"/>
+   <Button Style="{StaticResource DockButton}" ToolTip="Configuración" Click="Settings_Click" Content="⚙"/>
+   <Border Width="1" Height="42" Background="#55FFFFFF" Margin="7,0"/>
+   <Button Style="{StaticResource DockButton}" ToolTip="Papelera" Click="Recycle_Click" Content="🗑"/>
+   <Button Style="{StaticResource DockButton}" ToolTip="Cerrar NovaDock" Click="Exit_Click" Content="×"/>
+  </StackPanel>
+ </Border>
+</Window>
